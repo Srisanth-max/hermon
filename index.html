@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0" />
+    <title>Hermon Melodies</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['SF Pro Display', 'Inter', 'sans-serif'],
+            },
+            colors: {
+              ios: {
+                bg: '#000000',
+                card: 'rgba(30, 30, 35, 0.4)',
+                glass: 'rgba(255, 255, 255, 0.08)',
+                glassHeavy: 'rgba(255, 255, 255, 0.12)',
+                accent: '#0A84FF', // iOS Blue
+                accentGlow: '#007AFF',
+                purple: '#BF5AF2',
+                pink: '#FF375F',
+                text: '#FFFFFF',
+                subtext: '#8E8E93',
+                separator: 'rgba(84, 84, 88, 0.65)'
+              }
+            },
+            boxShadow: {
+              'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.3)',
+              'glass-sm': '0 4px 16px 0 rgba(0, 0, 0, 0.2)',
+              'glow-blue': '0 0 20px rgba(10, 132, 255, 0.5)',
+              'glow-purple': '0 0 20px rgba(191, 90, 242, 0.4)',
+              'neumorphic': 'inset 0 0 0 1px rgba(255,255,255,0.1), 0 20px 40px -10px rgba(0,0,0,0.5)',
+            },
+            animation: {
+              'mesh': 'mesh 20s infinite ease-in-out',
+              'float': 'float 6s ease-in-out infinite',
+              'slide-up-stagger': 'slideUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards',
+              'lyric-reveal': 'lyricReveal 0.8s cubic-bezier(0.215, 0.61, 0.355, 1) forwards',
+              'scale-in': 'scaleIn 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) forwards',
+              'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'pop-in': 'popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards',
+              'ripple': 'ripple 0.6s linear forwards',
+            },
+            keyframes: {
+              mesh: {
+                '0%, 100%': { transform: 'translate(0, 0) scale(1)' },
+                '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                '66%': { transform: 'translate(-20px, 20px) scale(0.95)' },
+              },
+              slideUp: {
+                '0%': { opacity: '0', transform: 'translateY(20px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              lyricReveal: {
+                '0%': { opacity: '0', transform: 'translateY(30px) scale(0.98)', filter: 'blur(2px)' },
+                '50%': { opacity: '0.8', transform: 'translateY(-5px) scale(1.02)' },
+                '100%': { opacity: '1', transform: 'translateY(0) scale(1)', filter: 'blur(0)' },
+              },
+              scaleIn: {
+                '0%': { opacity: '0', transform: 'scale(0.95)' },
+                '100%': { opacity: '1', transform: 'scale(1)' },
+              },
+              popIn: {
+                '0%': { opacity: '0', transform: 'scale(0.8)' },
+                '100%': { opacity: '1', transform: 'scale(1)' },
+              },
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-10px)' },
+              },
+              ripple: {
+                '0%': { transform: 'scale(0)', opacity: '0.6' },
+                '100%': { transform: 'scale(10)', opacity: '0' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        background-color: #000000;
+        color: #FFFFFF;
+        -webkit-font-smoothing: antialiased;
+        overscroll-behavior-y: none;
+        overflow: hidden;
+      }
+
+      /* iOS 26 Mesh Gradient Background */
+      .mesh-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: #000000;
+        z-index: -2;
+        overflow: hidden;
+      }
+      
+      .mesh-orb-1 {
+        position: absolute;
+        top: -10%;
+        right: -10%;
+        width: 60vw;
+        height: 60vw;
+        background: radial-gradient(circle, rgba(10, 132, 255, 0.3) 0%, transparent 70%);
+        filter: blur(80px);
+        animation: mesh 15s infinite alternate;
+      }
+      
+      .mesh-orb-2 {
+        position: absolute;
+        bottom: -10%;
+        left: -10%;
+        width: 70vw;
+        height: 70vw;
+        background: radial-gradient(circle, rgba(191, 90, 242, 0.25) 0%, transparent 70%);
+        filter: blur(80px);
+        animation: mesh 20s infinite alternate-reverse;
+      }
+      
+      .mesh-orb-3 {
+        position: absolute;
+        top: 40%;
+        left: 40%;
+        width: 40vw;
+        height: 40vw;
+        background: radial-gradient(circle, rgba(255, 55, 95, 0.15) 0%, transparent 70%);
+        filter: blur(60px);
+        animation: mesh 25s infinite linear;
+      }
+
+      .ios-scroll {
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        scroll-behavior: smooth;
+        height: 100%;
+        padding-bottom: 140px; /* More padding for floating tab bar */
+      }
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      
+      /* Ultra Glass Classes */
+      .glass-morphism {
+        background: rgba(30, 30, 30, 0.6);
+        backdrop-filter: blur(30px) saturate(180%);
+        -webkit-backdrop-filter: blur(30px) saturate(180%);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+      }
+
+      .glass-panel {
+        background: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 100%);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      /* iOS Range Slider */
+      input[type=range] {
+        -webkit-appearance: none;
+        background: transparent;
+      }
+      input[type=range]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        height: 20px;
+        width: 20px;
+        border-radius: 50%;
+        background: #FFFFFF;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        margin-top: -8px;
+        transform: scale(1);
+        transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      input[type=range]:active::-webkit-slider-thumb {
+        transform: scale(1.3);
+      }
+      input[type=range]::-webkit-slider-runnable-track {
+        width: 100%;
+        height: 4px;
+        background: rgba(255,255,255,0.2);
+        border-radius: 10px;
+      }
+
+      /* Text Gradients */
+      .text-gradient-ios {
+        background: linear-gradient(135deg, #FFF 0%, #AAA 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .text-gradient-blue {
+        background: linear-gradient(135deg, #5AC8FA 0%, #007AFF 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      /* 3D Exit Animation Styles */
+      .exit-scene {
+        perspective: 1200px;
+        background: #000;
+      }
+
+      .exit-content {
+        transform-style: preserve-3d;
+        animation: exitSequence 4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+      }
+
+      .text-3d {
+        text-shadow: 
+          0 1px 0 #ccc,
+          0 2px 0 #c9c9c9,
+          0 3px 0 #bbb,
+          0 4px 0 #b9b9b9,
+          0 5px 0 #aaa,
+          0 10px 20px rgba(0,0,0,0.5),
+          0 0 20px rgba(10, 132, 255, 0.4);
+        transform: translateZ(50px);
+      }
+
+      @keyframes exitSequence {
+        0% {
+          opacity: 0;
+          transform: scale(0.8) translateZ(-500px) rotateX(45deg);
+        }
+        20% {
+          opacity: 1;
+          transform: scale(1) translateZ(0) rotateX(0deg);
+        }
+        70% {
+          opacity: 1;
+          transform: scale(1.1) translateZ(50px) rotateX(0deg);
+        }
+        100% {
+          opacity: 0;
+          transform: scale(1.5) translateZ(200px) rotateX(-20deg);
+          filter: blur(10px);
+        }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.555.0",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
